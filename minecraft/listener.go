@@ -610,8 +610,8 @@ func (listener *Listener) handleConn(conn *Conn) {
 			if !loggedInBefore && conn.loggedIn {
 				select {
 				case <-listener.close:
-					// The listener was closed while this one was logged in, so the incoming channel will be
-					// closed. Just return so the connection is closed and cleaned up.
+					// The listener was closed while this one was logged in. Just return so the connection is
+					// closed and cleaned up.
 					return errListenerClosed
 				case listener.incoming <- conn:
 					// The connection was previously not logged in, but was after receiving this packet,
